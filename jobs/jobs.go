@@ -207,8 +207,14 @@ const (
 // large value it holds is not sent again. Control still takes a runner of
 // 13 (MinProtocol): its manifest names the whole top, which control reads
 // as before, and nothing else differs. A runner of 14 under a control of 13
-// is refused, as that control would refuse each of its call bodies.
-const ProtocolVersion = 14
+// is refused, as that control would refuse each of its call bodies. 15: a
+// reply the runner's gateway could not rebuild is sent as body.Unbuilt (a
+// null message), which says it will never be kept. A control of 14 or older
+// would keep it as a message: its replay would refuse the marker, where 15
+// leaves the reply out with a note, and its call view and search would show
+// null for a reply. So a runner of 15 under an older control is refused.
+// Control still takes a runner of 13 or 14: it never sends the marker.
+const ProtocolVersion = 15
 
 // MinProtocol is the oldest runner protocol control takes. A runner of
 // MinProtocol to ProtocolVersion speaks the same routes and fields; only
