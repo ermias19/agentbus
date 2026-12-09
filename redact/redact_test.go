@@ -37,6 +37,10 @@ func TestHidesEachShape(t *testing.T) {
 			"ghs_FAKEfake0123456789", " expired"},
 		{"GitHub fine-grained", "github_pat_11FAKEFAKE0123456789_FAKEfake0123456789FAKEfake0123456789 refused",
 			"github_pat_11FAKEFAKE0123456789", " refused"},
+		{"Google OAuth access", "Request had invalid authentication credentials: ya29.a0FAKEfake0123456789FAKEfake0123456789-AbCd_xyz",
+			"ya29.a0FAKEfake0123456789", "Request had invalid authentication credentials: "},
+		{"Google OAuth refresh", "invalid_grant for 1//0gFAKEfake0123456789FAKEfake0123456789 (expired)",
+			"1//0gFAKEfake0123456789", " (expired)"},
 		{"AWS", "The security token included in the request is invalid: AKIAIOSFODNN7EXAMPLE",
 			"AKIAIOSFODNN7EXAMPLE", "The security token included in the request is invalid: "},
 		{"AWS temporary", "key ASIAFAKEFAKEFAKE0123 expired", "ASIAFAKEFAKEFAKE0123", " expired"},
@@ -105,6 +109,7 @@ func TestOrdinaryTextPassesUnchanged(t *testing.T) {
 		"request rejected: max_tokens=4096 is more than this model allows",
 		"usage: input_tokens: 5, output_tokens: 1",
 		"Bearer tokens and Basic authentication are both refused",
+		"see https://example.com/a/1//0 and ya29.short",
 		"",
 	} {
 		if got := String(s); got != s {
@@ -136,6 +141,7 @@ func TestEveryShapeIsTested(t *testing.T) {
 		"a Google API key":     "AIzaSyFAKEfake0123456789FAKEfake01234",
 		"an xAI key":           "xai-FAKEfake0123456789FAKEfake",
 		"a GitHub token":       "ghp_FAKEfake0123456789FAKEfake0123456789",
+		"a Google OAuth token": "ya29.a0FAKEfake0123456789FAKEfake",
 		"an AWS access key id": "AKIAIOSFODNN7EXAMPLE",
 		"a JWT":                "eyJhbGciOiJub25lIn0.eyJzdWIiOiJmYWtlIn0.",
 		"an AgentBus token":    "abt_0123456789abcdef0123456789abcdef",

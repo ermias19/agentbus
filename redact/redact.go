@@ -63,6 +63,10 @@ var Shapes = []Shape{
 	// Personal (ghp_), OAuth (gho_), app (ghs_, ghu_) and refresh (ghr_)
 	// tokens, and fine-grained personal tokens.
 	{"a GitHub token", regexp.MustCompile(`\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})`)},
+	// A Google OAuth access token (ya29.), as Antigravity's own Google login
+	// and gcloud auth print-access-token give, and a Google refresh token
+	// (1//0). Neither has a name in front where a tool prints it.
+	{"a Google OAuth token", regexp.MustCompile(`\b(?:ya29\.[0-9A-Za-z_-]{20,}|1//0[0-9A-Za-z_-]{20,})`)},
 	// A long-term (AKIA) or temporary (ASIA) access key id.
 	{"an AWS access key id", regexp.MustCompile(`\b(?:AKIA|ASIA)[0-9A-Z]{16}\b`)},
 	// Header and claims are base64url JSON objects. "{" then a quote or a
